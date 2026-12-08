@@ -25,7 +25,1505 @@
         --muted: #a0a69a;
         --line: rgba(240, 241, 233, 0.13);
         --accent: #c5f467;
+        --accent-ink: #171b10;<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10110f" />
+    <meta
+      name="description"
+      content="Sofian Adrian — Frontend Engineer. Selected web projects, skills and contact."
+    />
+    <title>Sofian Adrian — Frontend Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #10110f;
+        --panel: #171916;
+        --panel-2: #1d201b;
+        --text: #f0f1e9;
+        --muted: #a0a69a;
+        --line: rgba(240, 241, 233, 0.13);
+        --accent: #c5f467;
         --accent-ink: #171b10;
+        --max: 1240px;
+        --radius: 22px;
+        --mono: "DM Mono", monospace;
+        --sans: "Manrope", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background:
+          radial-gradient(
+            ellipse at 82% 7%,
+            rgba(197, 244, 103, 0.075),
+            transparent 34%
+          ),
+          radial-gradient(
+            ellipse at 0% 50%,
+            rgba(197, 244, 103, 0.035),
+            transparent 35%
+          );
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font: inherit;
+      }
+      .shell {
+        width: min(var(--max), calc(100% - 64px));
+        margin-inline: auto;
+      }
+      .mono,
+      .eyebrow,
+      .nav-index,
+      .project-meta,
+      .availability,
+      .footer-note {
+        font-family: var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.72rem;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid transparent;
+        background: rgba(16, 17, 15, 0.78);
+        backdrop-filter: blur(18px);
+        transition:
+          border-color 0.25s,
+          background 0.25s;
+      }
+      .site-header.scrolled {
+        border-color: var(--line);
+        background: rgba(16, 17, 15, 0.94);
+      }
+      .nav {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        color: var(--accent-ink);
+        background: var(--accent);
+        font-size: 0.9rem;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.84rem;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--accent);
+      }
+      .nav-cta {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text) !important;
+      }
+      .menu-toggle {
+        display: none;
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: transparent;
+        border-radius: 999px;
+        padding: 8px 13px;
+      }
+
+      .hero {
+        min-height: 690px;
+        display: grid;
+        align-items: center;
+        padding: 92px 0 105px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.55fr);
+        gap: 70px;
+        align-items: end;
+      }
+      .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.68rem;
+        margin-bottom: 30px;
+      }
+      .availability::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 0 5px rgba(197, 244, 103, 0.1);
+      }
+      h1 {
+        margin: 0;
+        max-width: 900px;
+        font-size: clamp(4rem, 9.2vw, 8.6rem);
+        line-height: 0.91;
+        letter-spacing: -0.095em;
+        font-weight: 700;
+      }
+      h1 .outline {
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(240, 241, 233, 0.62);
+      }
+      h1 .accent {
+        color: var(--accent);
+      }
+      .hero-aside {
+        padding-bottom: 9px;
+      }
+      .hero-aside p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.85;
+        margin: 0 0 28px;
+      }
+      .hero-aside strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 0 19px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 700;
+        transition:
+          transform 0.2s,
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .button:hover {
+        transform: translateY(-3px);
+      }
+      .button-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .button-primary:hover {
+        background: #d5ff82;
+      }
+      .button-ghost {
+        border: 1px solid var(--line);
+        color: var(--text);
+      }
+      .button-ghost:hover {
+        border-color: var(--accent);
+      }
+      .hero-bottom {
+        margin-top: 95px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        color: var(--muted);
+        font: 0.68rem var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .section {
+        padding: 90px 0;
+        border-top: 1px solid var(--line);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 30px;
+        margin-bottom: 38px;
+      }
+      .section-kicker {
+        color: var(--accent);
+        font: 0.7rem var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(2.6rem, 5vw, 4.7rem);
+        line-height: 0.98;
+        letter-spacing: -0.075em;
+        font-weight: 650;
+      }
+      .section-intro {
+        max-width: 370px;
+        color: var(--muted);
+        margin: 0;
+        font-size: 0.92rem;
+      }
+
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 0 0 25px;
+      }
+      .filter {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        padding: 9px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.76rem;
+        transition: 0.2s;
+      }
+      .filter:hover,
+      .filter[aria-pressed="true"] {
+        color: var(--accent-ink);
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 18px;
+      }
+      .project {
+        grid-column: span 6;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--panel);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.3s,
+          border-color 0.3s,
+          background 0.3s;
+      }
+      .project:hover {
+        transform: translateY(-5px);
+        border-color: rgba(197, 244, 103, 0.55);
+        background: var(--panel-2);
+      }
+      .project-visual {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 2 / 1;
+        background: #252a22;
+        border-bottom: 1px solid var(--line);
+      }
+      .project-visual img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .project:hover .project-visual img {
+        transform: scale(1.02);
+      }
+      .project-visual::after {
+        content: "";
+        position: absolute;
+        inset: 45% 0 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.2));
+        pointer-events: none;
+      }
+      .project-number {
+        position: absolute;
+        z-index: 1;
+        top: 16px;
+        left: 16px;
+        padding: 7px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        background: rgba(16, 17, 15, 0.65);
+        backdrop-filter: blur(10px);
+        color: white;
+        font: 0.65rem var(--mono);
+      }
+      .project-body {
+        padding: 21px 23px 23px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto auto 1fr;
+        align-content: start;
+        gap: 10px 18px;
+        flex: 1;
+      }
+      .project-title {
+        margin: 0;
+        font-size: clamp(1.1rem, 2vw, 1.45rem);
+        letter-spacing: -0.045em;
+      }
+      .project-description {
+        grid-column: 1 / -1;
+        color: var(--muted);
+        font-size: 0.84rem;
+        margin: 0;
+        max-width: 570px;
+      }
+      .project-meta {
+        color: var(--muted);
+        font-size: 0.62rem;
+        align-self: center;
+        text-align: right;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px;
+        grid-column: 1 / -1;
+        margin-top: 5px;
+      }
+      .project-tags span {
+        border: 1px solid var(--line);
+        color: #c2c8bc;
+        border-radius: 999px;
+        padding: 4px 9px;
+        font: 0.62rem var(--mono);
+      }
+      .project-link {
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 700;
+        grid-column: 1 / -1;
+        align-self: end;
+        margin-top: 8px;
+      }
+      .project-static {
+        cursor: default;
+      }
+      .project-static:hover {
+        transform: none;
+        border-color: var(--line);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 80px;
+      }
+      .about-copy {
+        max-width: 680px;
+      }
+      .about-copy > p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.9;
+        margin: 0 0 20px;
+      }
+      .about-copy strong {
+        color: var(--text);
+        font-weight: 650;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 35px;
+      }
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 19px;
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .stat strong {
+        display: block;
+        color: var(--accent);
+        font-size: 2rem;
+        letter-spacing: -0.07em;
+        line-height: 1.1;
+      }
+      .stat span {
+        display: block;
+        margin-top: 7px;
+        color: var(--muted);
+        font: 0.63rem var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .skill-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 25px;
+        background: var(--panel);
+      }
+      .skill-card .skill-index {
+        color: var(--accent);
+        font: 0.68rem var(--mono);
+      }
+      .skill-card h3 {
+        margin: 25px 0 15px;
+        font-size: 1.2rem;
+        letter-spacing: -0.04em;
+      }
+      .skill-card p {
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin: 0 0 18px;
+      }
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .skill-list span {
+        color: #d1d6ca;
+        background: var(--panel-2);
+        border-radius: 7px;
+        padding: 6px 9px;
+        font: 0.65rem var(--mono);
+      }
+
+      .contact {
+        padding: 100px 0 105px;
+        border-top: 1px solid var(--line);
+      }
+      .contact-panel {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(30px, 6vw, 75px);
+        border-radius: 28px;
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .contact-panel::after {
+        content: "↗";
+        position: absolute;
+        right: 4%;
+        bottom: -27%;
+        font-size: clamp(10rem, 25vw, 22rem);
+        line-height: 1;
+        opacity: 0.09;
+        pointer-events: none;
+      }
+      .contact-panel .section-kicker {
+        color: rgba(23, 27, 16, 0.65);
+      }
+      .contact-panel h2 {
+        max-width: 800px;
+        font-size: clamp(3rem, 7vw, 6.7rem);
+      }
+      .contact-panel p {
+        max-width: 470px;
+        color: rgba(23, 27, 16, 0.75);
+        margin: 22px 0 28px;
+      }
+      .contact-panel .button {
+        background: var(--accent-ink);
+        color: var(--accent);
+        position: relative;
+        z-index: 1;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 25px 0;
+        color: var(--muted);
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 0.75rem;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+        .hero {
+          min-height: auto;
+          padding: 85px 0 75px;
+        }
+        .hero-aside {
+          max-width: 560px;
+        }
+        .hero-bottom {
+          margin-top: 65px;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 650px) {
+        .shell {
+          width: min(100% - 36px, var(--max));
+        }
+        .nav {
+          min-height: 68px;
+        }
+        .menu-toggle {
+          display: inline-flex;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          padding: 18px 22px 22px;
+          background: #151713;
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 17px;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links a {
+          padding: 4px 0;
+        }
+        .nav-cta {
+          text-align: center;
+        }
+        .hero {
+          padding: 75px 0 55px;
+        }
+        h1 {
+          font-size: clamp(3.55rem, 16vw, 6.3rem);
+        }
+        .hero-bottom {
+          margin-top: 55px;
+          font-size: 0.57rem;
+        }
+        .section {
+          padding: 70px 0;
+        }
+        .section-head {
+          display: block;
+          margin-bottom: 28px;
+        }
+        .section-intro {
+          margin-top: 18px;
+        }
+        .project,
+        .project:nth-child(5n + 1),
+        .project:nth-child(5n + 2) {
+          grid-column: 1 / -1;
+        }
+        .project-body {
+          padding: 18px;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          gap: 9px;
+        }
+        .stat {
+          padding: 15px;
+        }
+        .contact {
+          padding: 70px 0;
+        }
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Sofian Adrian home"
+          ><span class="brand-mark">SA</span
+          ><span
+            >sofian.adrian.ciprian<span style="color: var(--accent)">.</span></span
+          ></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#work">Selected work</a>
+          <a href="#about">About</a>
+          <a href="#skills">Capabilities</a>
+          <a class="nav-cta" href="#contact">Let's talk ↗</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell">
+        <div class="hero-grid">
+          <div>
+            <div class="availability">Frontend engineer · Based in Romania</div>
+            <h1>
+              Building<br /><span class="outline">digital</span><br /><span
+                class="accent"
+                >experiences.</span
+              >
+            </h1>
+          </div>
+          <div class="hero-aside">
+            <p>
+              Hi, I'm <strong>Sofian Adrian</strong> — a frontend engineer
+              focused on building fast, responsive and thoughtful websites. I've
+              worked on <strong>50+ website projects</strong> for clients across
+              different markets.
+            </p>
+            <div class="actions">
+              <!-- Replace email@example.com with your real email address before publishing. -->
+              <a class="button button-primary" href="mailto:email@example.com"
+                >Get in touch <span>↗</span></a
+              >
+              <a
+                class="button button-ghost"
+                href="https://github.com/Adrian2790"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <span>Independent thinking. Intentional design.</span
+          ><span>Scroll to explore ↓</span>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">01 / Selected work</div>
+              <h2>Things I've<br />put into the world.</h2>
+            </div>
+            <p class="section-intro">
+              A selection of websites and digital experiences I've contributed
+              to. Each project is an opportunity to make the web clearer, faster
+              and more useful.
+            </p>
+          </div>
+          <div class="filters reveal" role="group" aria-label="Filter projects">
+            <button
+              class="filter"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All projects
+            </button>
+          </div>
+          <div class="projects-grid" id="projects-grid">
+            <!-- Keep screenshots in the /img folder. Replace placeholder example-site URLs before making those cards clickable. -->
+            <a
+              class="project reveal"
+              data-category="consulting"
+              href="https://vegaglobalfze.ae/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">01 / WEBSITE</span
+                ><img
+                  src="vega-global.webp"
+                  alt="Vega Global website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Vega Global</h3>
+                <span class="project-meta">Consulting</span>
+                <p class="project-description">
+                  Management consultancy offering end-to-end project management
+                  and controls consulting.
+                </p>
+                <div class="project-tags">
+                  <span>Responsive</span><span>SEO</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="business"
+              href="https://evoproonline.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">02 / WEBSITE</span
+                ><img
+                  src="evopro-online-services.webp"
+                  alt="EvoPro Online Services website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">EvoPro Online Services</h3>
+                <span class="project-meta">Business</span>
+                <p class="project-description">
+                  Business operational services spanning fraud prevention, risk
+                  analysis, software development and customer support.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="consulting"
+              href="https://quantumfinancialadvisory.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">03 / WEBSITE</span
+                ><img
+                  src="quantum-financial-advisory.webp"
+                  alt="Quantum Financial Advisory website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Quantum Financial Advisory</h3>
+                <span class="project-meta">Consulting</span>
+                <p class="project-description">
+                  Financial consulting firm working with corporate clients on
+                  stability and financial health.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="marketing"
+              href="https://momentum-ms.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">04 / WEBSITE</span
+                ><img
+                  src="momentum-media-solutions.webp"
+                  alt="Momentum Media Solutions website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Momentum Media Solutions</h3>
+                <span class="project-meta">Marketing</span>
+                <p class="project-description">
+                  Full-service B2B marketing agency combining innovation, data
+                  analytics and technology.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="marketing"
+              href="https://socialgaugemedia.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">05 / WEBSITE</span
+                ><img
+                  src="social-gauge-media.webp"
+                  alt="Social Gauge Media website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Social Gauge Media</h3>
+                <span class="project-meta">Marketing</span>
+                <p class="project-description">
+                  Marketing provider offering creative and strategic services to
+                  grow brands and reach customers.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="consulting"
+              href="https://gyroscopemanagement.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">06 / WEBSITE</span
+                ><img
+                  src="gyroscope-management.webp"
+                  alt="Gyroscope Management website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Gyroscope Management</h3>
+                <span class="project-meta">Consulting</span>
+                <p class="project-description">
+                  Global vendor management, helping organisations boost
+                  efficiency and maximise supply value.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="business"
+              href="https://verticalvisionservices.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">07 / WEBSITE</span
+                ><img
+                  src="vertical-vision-services.webp"
+                  alt="Vertical Vision Services website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Vertical Vision Services</h3>
+                <span class="project-meta">Business</span>
+                <p class="project-description">
+                  Expert management consultancy services.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="marketing"
+              href="https://digitalrelaymarketing.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">08 / WEBSITE</span
+                ><img
+                  src="digital-relay-marketing.webp"
+                  alt="Digital Relay Marketing website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Digital Relay Marketing</h3>
+                <span class="project-meta">Marketing</span>
+                <p class="project-description">
+                  Full-service digital marketing, driven by insight and built
+                  for results.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="business"
+              href="https://connaught-international.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">09 / WEBSITE</span
+                ><img
+                  src="connaught-international.webp"
+                  alt="Connaught International website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Connaught International</h3>
+                <span class="project-meta">Business</span>
+                <p class="project-description">
+                  Scalable, robust digital solutions that drive business growth.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="business"
+              href="https://kintechconsulting.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">10 / WEBSITE</span
+                ><img
+                  src="kintech-consulting.webp"
+                  alt="Kintech Consulting website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Kintech Consulting</h3>
+                <span class="project-meta">Business</span>
+                <p class="project-description">
+                  B2B IT services company focused on bridging its clients'
+                  technology gaps.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="marketing"
+              href="https://mojomediamarketing.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">11 / WEBSITE</span
+                ><img
+                  src="mojo-media-marketing.webp"
+                  alt="Mojo Media Marketing website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Mojo Media Marketing</h3>
+                <span class="project-meta">Marketing</span>
+                <p class="project-description">
+                  Marketing agency taking clients to the next level with
+                  targeted, growth-oriented services and support.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="business"
+              href="https://ringlettechnologies.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">12 / WEBSITE</span
+                ><img
+                  src="ringlet-technologies.webp"
+                  alt="Ringlet Technologies website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Ringlet Technologies</h3>
+                <span class="project-meta">Business</span>
+                <p class="project-description">
+                  Business-critical IT services and scalable infrastructure for
+                  modern businesses.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <a
+              class="project reveal"
+              data-category="consulting"
+              href="https://fastforwardadvisory.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-visual">
+                <span class="project-number">13 / WEBSITE</span
+                ><img
+                  src="fast-forward-advisory.webp"
+                  alt="Fast Forward Advisory website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Fast Forward Advisory</h3>
+                <span class="project-meta">Consulting</span>
+                <p class="project-description">
+                  Business advisory firm offering services that drive success.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Visit website ↗</span>
+              </div>
+            </a>
+            <article
+              class="project project-static reveal"
+              data-category="consulting"
+            >
+              <div class="project-visual">
+                <span class="project-number">14 / WEBSITE</span
+                ><img
+                  src="atomos-management-services.webp"
+                  alt="Atomos Management Services website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Atomos Management Services</h3>
+                <span class="project-meta">Consulting</span>
+                <p class="project-description">
+                  Vendor management consultancy focused on contract negotiation,
+                  performance and supply chain management.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <span class="project-link">Project link to be added</span>
+              </div>
+            </article>
+            <article
+              class="project project-static reveal"
+              data-category="consulting"
+            >
+              <div class="project-visual">
+                <span class="project-number">15 / WEBSITE</span
+                ><img
+                  src="nucleus-consultancy-services.webp"
+                  alt="Nucleus Consultancy Services website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Nucleus Consultancy Services</h3>
+                <span class="project-meta">Consulting</span>
+                <p class="project-description">
+                  Strategic support for growing businesses, helping
+                  organisations run smarter and scale faster.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Project link to be added</span>
+              </div>
+            </article>
+            <article
+              class="project project-static reveal"
+              data-category="consulting"
+            >
+              <div class="project-visual">
+                <span class="project-number">16 / WEBSITE</span
+                ><img
+                  src="regenta-advisory.webp"
+                  alt="Regenta Advisory website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Regenta Advisory</h3>
+                <span class="project-meta">Consulting</span>
+                <p class="project-description">
+                  Vendor and supply chain advisory, turning complex vendor
+                  ecosystems into engines for growth.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Project link to be added</span>
+              </div>
+            </article>
+            <article
+              class="project project-static reveal"
+              data-category="marketing"
+            >
+              <div class="project-visual">
+                <span class="project-number">17 / WEBSITE</span
+                ><img
+                  src="tp-digital-growth-agency.webp"
+                  alt="TP Digital Growth Agency website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">TP Digital Growth Agency</h3>
+                <span class="project-meta">Marketing</span>
+                <p class="project-description">
+                  Full-service digital strategy, content and experience design
+                  for brands ready to grow.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Project link to be added</span>
+              </div>
+            </article>
+            <article
+              class="project project-static reveal"
+              data-category="business"
+            >
+              <div class="project-visual">
+                <span class="project-number">18 / WEBSITE</span
+                ><img
+                  src="chimera-management-services.webp"
+                  alt="Chimera Management Services website preview"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Chimera Management Services</h3>
+                <span class="project-meta">Business</span>
+                <p class="project-description">
+                  Operational excellence across vendor management, digital
+                  marketing and customer service support.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <span class="project-link">Project link to be added</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="shell about-grid">
+          <div class="reveal">
+            <div class="section-kicker">02 / A little about me</div>
+            <h2>Curious by<br />default.</h2>
+          </div>
+          <div class="about-copy reveal">
+            <p>
+              I enjoy working at the intersection of
+              <strong>design, technology and problem-solving</strong>. My focus
+              is frontend development, but I care about the whole experience —
+              from how a page feels to how quickly and reliably it works.
+            </p>
+            <p>
+              I've also built a broader foundation in IT, including web
+              infrastructure, deployment, testing and search optimisation. I'm
+              continuously expanding my toolkit and exploring how modern
+              technologies can make digital products more useful.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <strong>50+</strong><span>Websites delivered*</span>
+              </div>
+              <div class="stat">
+                <strong>3</strong><span>Continents reached*</span>
+              </div>
+            </div>
+            <p style="font-size: 0.68rem; margin-top: 12px">
+              *Based on the experience stated in this portfolio. Update these
+              figures if needed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">03 / Capabilities</div>
+              <h2>Tools, knowledge<br />& curiosity.</h2>
+            </div>
+            <p class="section-intro">
+              A mix of practical experience and areas I'm actively developing. I
+              prefer understanding how things work, not just which tools to use.
+            </p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card reveal">
+              <span class="skill-index">01 — FOUNDATIONS</span>
+              <h3>Web & engineering</h3>
+              <p>
+                Core knowledge for building, shipping and maintaining reliable
+                websites.
+              </p>
+              <div class="skill-list">
+                <span>HTML & CSS</span><span>JavaScript</span
+                ><span>HTTP / DNS</span><span>Hosting & SSL</span
+                ><span>Git & GitHub</span><span>SEO</span
+                ><span>Accessibility</span><span>Playwright</span
+                ><span>TypeScript</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <span class="skill-index">02 — EXPLORING</span>
+              <h3>Modern stack & AI</h3>
+              <p>
+                Expanding frontend depth and exploring data-driven product
+                features.
+              </p>
+              <div class="skill-list">
+                <span>React</span><span>TypeScript</span><span>Python</span
+                ><span>scikit-learn</span><span>Data analysis</span
+                ><span>LLM APIs</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <span class="skill-index">03 — LEARNING</span>
+              <h3>Enterprise platforms</h3>
+              <p>
+                Building familiarity with technologies used in enterprise
+                environments.
+              </p>
+              <div class="skill-list">
+                <span>SAP ABAP</span><span>Salesforce</span><span>Apex</span
+                ><span>Lightning Web Components</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="shell">
+          <div class="contact-panel reveal">
+            <div class="section-kicker">04 / Contact</div>
+            <h2>Have something<br />good in mind?</h2>
+            <p>
+              I'm always open to interesting projects, collaborations and
+              conversations about technology.
+            </p>
+            <a class="button" href="mailto:email@example.com"
+              >Start a conversation ↗</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <span
+          >© <span id="year"></span> Sofian Adrian. Built with intention.</span
+        >
+        <div class="footer-links">
+          <a
+            href="https://www.linkedin.com/in/adrian-ciprian-sofian/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn ↗</a
+          >
+          <a
+            href="https://github.com/Adrian2790"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          >
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile navigation
+      const menuButton = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        navLinks.classList.toggle("open", !isOpen);
+      });
+      navLinks.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+        }),
+      );
+
+      // Header treatment after scrolling
+      const header = document.querySelector(".site-header");
+      window.addEventListener(
+        "scroll",
+        () => header.classList.toggle("scrolled", window.scrollY > 12),
+        { passive: true },
+      );
+
+      // Project filters
+      const filterButtons = document.querySelectorAll(".filter");
+      const projects = document.querySelectorAll(".project");
+      filterButtons.forEach((button) =>
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach((item) =>
+            item.setAttribute("aria-pressed", String(item === button)),
+          );
+          projects.forEach((project) => {
+            project.hidden =
+              filter !== "all" && project.dataset.category !== filter;
+          });
+        }),
+      );
+
+      // Scroll reveal, with a graceful fallback for reduced motion / older browsers
+      const revealItems = document.querySelectorAll(".reveal");
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("visible"));
+      }
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
+
         --max: 1240px;
         --radius: 22px;
         --mono: "DM Mono", monospace;
